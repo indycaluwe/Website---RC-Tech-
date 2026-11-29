@@ -543,3 +543,24 @@ body.cta-hidden .mobile-cta { transform: translateY(110%); }
   .cta-logo { width: 128px; }
   .footer-logo img { width: 160px; }
 }
+
+/* Unieke stuks: rotating showcase on the projects page */
+.uslider { position: relative; margin-top: 1.5rem; }
+.uslide { display: none; margin: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: center; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+.uslide.is-active { display: grid; animation: ufade .6s ease; }
+.uslide img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.uslide figcaption { padding: 1.5rem 2rem 1.5rem 0; }
+.uslide h3 { margin: 0 0 .5rem; }
+.uslide p { margin: 0; color: var(--muted, #555); }
+.udots { display: flex; gap: .5rem; justify-content: center; margin-top: 1rem; }
+.udots button { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: #cfcac4; cursor: pointer; }
+.udots button.is-active { background: var(--accent); }
+@keyframes ufade { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 720px) {
+  .uslide { grid-template-columns: 1fr; gap: 0; }
+  .uslide figcaption { padding: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .uslide.is-active { animation: none; } }
+.uslider { max-width: 60rem; }
+.uslide img { aspect-ratio: 4 / 3; max-height: 380px; }
+.machine-list { max-width: 74rem; }
