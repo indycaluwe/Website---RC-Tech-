@@ -239,3 +239,22 @@
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();
+
+// Unieke stuks: change piece every 7 seconds (pauses on hover or when hidden)
+(function () {
+  document.querySelectorAll('.uslider').forEach(function (box) {
+    var slides = box.querySelectorAll('.uslide'), dots = box.querySelectorAll('.udots button');
+    if (slides.length < 2) return;
+    var i = 0, paused = false, ms = +box.dataset.interval || 7000;
+    function show(n) {
+      slides[i].classList.remove('is-active'); slides[i].setAttribute('aria-hidden', 'true'); if (dots[i]) dots[i].classList.remove('is-active');
+      i = (n + slides.length) % slides.length;
+      slides[i].classList.add('is-active'); slides[i].setAttribute('aria-hidden', 'false'); if (dots[i]) dots[i].classList.add('is-active');
+    }
+    dots.forEach(function (d, n) { d.addEventListener('click', function () { show(n); }); });
+    box.addEventListener('mouseenter', function () { paused = true; });
+    box.addEventListener('mouseleave', function () { paused = false; });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setInterval(function () { if (!paused && !document.hidden) show(i + 1); }, ms);
+  });
+})();
