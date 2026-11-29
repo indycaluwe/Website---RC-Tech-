@@ -564,3 +564,7 @@ body.cta-hidden .mobile-cta { transform: translateY(110%); }
 .uslider { max-width: 60rem; }
 .uslide img { aspect-ratio: 4 / 3; max-height: 380px; }
 .machine-list { max-width: 74rem; }
+
+/* Homepage gallery: tiles that link to a project section */
+.gallery .glink { position: relative; display: block; }
+.gallery .glink span { position: absolute; left: .6rem; top: .6rem; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: .8rem; padding: .25rem .6rem; border-radius: 999px; }
