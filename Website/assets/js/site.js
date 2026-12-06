@@ -89,7 +89,7 @@
       idx = (i + set.length) % set.length;
       var a = set[idx], t = a.querySelector('img');
       img.src = a.getAttribute('href');
-      var c = a.getAttribute('data-caption') || (t ? t.alt : '');
+      var c = a.hasAttribute('data-caption') ? a.getAttribute('data-caption') : (t ? t.alt : '');
       img.alt = c;
       cap.textContent = c;
     }
