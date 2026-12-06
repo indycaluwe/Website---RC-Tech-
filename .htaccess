@@ -1,0 +1,28 @@
+# RC-Tech: one address for Google, removed pages redirected, faster loading
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Always use https://www.rc-techkotterwerk.be (no duplicate without www)
+  RewriteCond %{HTTP_HOST} ^rc-techkotterwerk\.be$ [NC]
+  RewriteRule ^(.*)$ https://www.rc-techkotterwerk.be/$1 [R=301,L]
+
+  # Removed pages (Dec 2026) -> closest page that still exists
+  RewriteRule ^kennis\.html$ /kotteren.html [R=301,L]
+  RewriteRule ^mobiel-kotteren-of-werkplaats\.html$ /kotteren.html [R=301,L]
+  RewriteRule ^index_Outdate\.html$ / [R=301,L]
+</IfModule>
+
+# Browser caching: photos, video, styles and scripts are reused on every page
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
