@@ -572,3 +572,4 @@ body.cta-hidden .mobile-cta { transform: translateY(110%); }
 /* Keep the Diensten menu open while the mouse moves from the button into the menu */
 .nav-drop-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -.8rem; height: .8rem; }
 .feat-photos figcaption .feat-rest { color: var(--ink); font-weight: 600; }
+.link-row { display: flex; flex-wrap: wrap; gap: .75rem 2rem; }
