@@ -92,6 +92,7 @@
       var c = a.hasAttribute('data-caption') ? a.getAttribute('data-caption') : (t ? t.alt : '');
       img.alt = c;
       cap.textContent = c;
+      cap.hidden = !c;
     }
     links.forEach(function (a) {
       a.addEventListener('click', function (e) {
