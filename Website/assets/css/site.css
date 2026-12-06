@@ -574,3 +574,5 @@ body.cta-hidden .mobile-cta { transform: translateY(110%); }
 .feat-photos figcaption .feat-rest { color: var(--ink); font-weight: 600; }
 .link-row { display: flex; flex-wrap: wrap; gap: .75rem 2rem; }
 .ba-title { margin: 0 0 1rem; font-size: 1.25rem; }
+.section--tight { padding: 2.5rem 0; }
+.faq-link { margin: 0; font-size: 1.1rem; }
